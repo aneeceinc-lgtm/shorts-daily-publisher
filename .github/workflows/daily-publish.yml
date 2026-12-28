@@ -26,6 +26,8 @@ jobs:
       - name: Publish next queued Short
         env:
           VISEU_SHORTS: ${{ secrets.VISEU_SHORTS }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
         run: python scripts/publish_youtube.py
 
       - name: Save updated queue
