@@ -2,7 +2,7 @@ name: Daily Shorts Publisher
 
 on:
   schedule:
-    - cron: "0 14 * * *" # 14:00 UTC daily
+    - cron: "0 14 * * *" # Runs once a day at 14:00 UTC
   workflow_dispatch: {}
 
 permissions:
@@ -12,16 +12,23 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install google-api-python-client google-auth requests
+
+      - name: Install dependencies
+        run: pip install google-api-python-client google-auth requests
+
       - name: Publish next queued Short
         env:
           VISEU_SHORTS: ${{ secrets.VISEU_SHORTS }}
         run: python scripts/publish_youtube.py
-      - name: Commit updated queue
+
+      - name: Save updated queue
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
