@@ -1,0 +1,170 @@
+[
+  {
+    "id": "calm-01",
+    "title": "A Quiet Moment | The Calm Life",
+    "description": "Take a breath. Slow down, look around, and give yourself a moment of peace. #shorts #TheCalmLife #PeacefulMoments #RelaxingNature",
+    "footage_query": "cinematic peaceful nature golden hour mountains lake sunset",
+    "duration_seconds": 24,
+    "overlay_text": "Give yourself a moment of peace.",
+    "privacy_status": "public",
+    "posted": true,
+    "youtube_id": "_YoSL9Nbe6E",
+    "video_file": "generated/calm-01.mp4"
+  },
+  {
+    "id": "calm-02",
+    "title": "Somewhere in the Mountains | The Calm Life",
+    "description": "Let the mountains remind you that you can slow down. #shorts #TheCalmLife #MountainViews #PeacefulNature",
+    "footage_query": "cinematic misty mountain valley sunrise clouds peaceful landscape",
+    "duration_seconds": 28,
+    "overlay_text": "You don't have to rush.",
+    "privacy_status": "public",
+    "posted": true,
+    "tags": [
+      "The Calm Life",
+      "mountain scenery",
+      "misty mountains",
+      "peaceful nature",
+      "relaxing video",
+      "cinematic landscape",
+      "slow living",
+      "stress relief",
+      "nature shorts",
+      "calming music"
+    ],
+    "youtube_id": "j-mtYyntaSI",
+    "video_file": "generated/calm-02.mp4"
+  },
+  {
+    "id": "calm-03",
+    "title": "The Sound of the Ocean | The Calm Life",
+    "description": "A little space to breathe, with the ocean in view. #shorts #TheCalmLife #OceanWaves #RelaxingNature",
+    "footage_query": "cinematic turquoise ocean gentle waves tropical coastline aerial peaceful",
+    "duration_seconds": 26,
+    "overlay_text": "Breathe. The moment is yours.",
+    "privacy_status": "public",
+    "posted": false,
+    "tags": [
+      "The Calm Life",
+      "ocean waves",
+      "peaceful ocean",
+      "relaxing sea",
+      "beautiful coastline",
+      "nature relaxation",
+      "calm moments",
+      "stress relief",
+      "nature shorts",
+      "cinematic nature"
+    ]
+  },
+  {
+    "id": "calm-04",
+    "title": "A Forest to Get Lost In | The Calm Life",
+    "description": "Step away from the noise and find a little calm among the trees. #shorts #TheCalmLife #Forest #Mindfulness",
+    "footage_query": "cinematic peaceful forest sun rays through trees green woodland slow camera",
+    "duration_seconds": 30,
+    "overlay_text": "Leave the noise behind.",
+    "privacy_status": "public",
+    "posted": false,
+    "tags": [
+      "The Calm Life",
+      "peaceful forest",
+      "forest scenery",
+      "woodland",
+      "mindfulness",
+      "relaxing nature",
+      "calming videos",
+      "slow living",
+      "nature shorts",
+      "stress relief"
+    ]
+  },
+  {
+    "id": "calm-05",
+    "title": "Golden Hour by the Lake | The Calm Life",
+    "description": "Some evenings are made for doing absolutely nothing. #shorts #TheCalmLife #GoldenHour #PeacefulMoments",
+    "footage_query": "cinematic golden hour still lake reflections sunset reeds peaceful landscape",
+    "duration_seconds": 25,
+    "overlay_text": "It's okay to do nothing for a while.",
+    "privacy_status": "public",
+    "posted": false,
+    "tags": [
+      "The Calm Life",
+      "golden hour",
+      "lake reflections",
+      "peaceful sunset",
+      "relaxing scenery",
+      "calm moments",
+      "slow living",
+      "nature shorts",
+      "stress relief",
+      "cinematic nature"
+    ]
+  },
+  {
+    "id": "calm-06",
+    "title": "The Beauty of a Slow Morning | The Calm Life",
+    "description": "Start gently. You don't need to have everything figured out today. #shorts #TheCalmLife #SlowMorning #Mindfulness",
+    "footage_query": "cinematic quiet countryside morning sunrise dew flowers soft mist peaceful",
+    "duration_seconds": 27,
+    "overlay_text": "Begin gently. That's enough.",
+    "privacy_status": "public",
+    "posted": false,
+    "tags": [
+      "The Calm Life",
+      "slow morning",
+      "peaceful morning",
+      "countryside",
+      "mindfulness",
+      "relaxing nature",
+      "gentle living",
+      "calming video",
+      "nature shorts",
+      "stress relief"
+    ]
+  },
+  {
+    "id": "calm-07",
+    "title": "A World of Quiet Beauty | The Calm Life",
+    "description": "Look a little closer. There is still so much beauty in the world. #shorts #TheCalmLife #BeautifulPlaces #Nature",
+    "footage_query": "cinematic beautiful alpine village river mountains spring peaceful travel landscape",
+    "duration_seconds": 29,
+    "overlay_text": "There is beauty in the little things.",
+    "privacy_status": "public",
+    "posted": false,
+    "tags": [
+      "The Calm Life",
+      "beautiful places",
+      "peaceful travel",
+      "alpine village",
+      "cinematic scenery",
+      "nature relaxation",
+      "calming videos",
+      "slow living",
+      "nature shorts",
+      "peaceful moments"
+    ]
+  },
+  {
+    "id": "calm-08",
+    "title": "Let the Rain Wash It Away | The Calm Life",
+    "description": "A quiet reminder to pause, reset, and let the day slow down. #shorts #TheCalmLife #RainSounds #Relaxation",
+    "footage_query": "cinematic rain falling on forest leaves window peaceful rainy landscape close up",
+    "duration_seconds": 25,
+    "overlay_text": "Pause. Reset. Begin again.",
+    "privacy_status": "public",
+    "posted": false,
+    "tags": [
+      "The Calm Life",
+      "rainy day",
+      "rain nature",
+      "peaceful rain",
+      "relaxation",
+      "mindfulness",
+      "calm moments",
+      "stress relief",
+      "nature shorts",
+      "cinematic nature"
+    ]
+  }
+]
