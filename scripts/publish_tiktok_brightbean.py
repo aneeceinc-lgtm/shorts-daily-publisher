@@ -90,6 +90,11 @@ def main():
     # The upload below explicitly sends video; avoid rejecting this verified TikTok account
     # based on ambiguous metadata.
 
+    # TikTok requires creator settings to be read before each post.
+    creator_info = api("GET", f"/accounts/{channel_id}/tiktok-creator-info", key)
+    if not isinstance(creator_info, dict):
+        fail("BrightBean returned invalid TikTok creator settings.")
+
     title = str(item.get("title") or "A Moment of Calm").strip()
     description = str(item.get("description") or "").strip()
     # TikTok discovery: use a small, relevant mix rather than unrelated or spammy tags.
@@ -159,10 +164,8 @@ def main():
                 str(channel_id): {
                     "options": {
                         "tiktok": {
-                            "privacyOption": "PUBLIC_TO_EVERYONE",
-                            "title": title[:150],
-                            "autoAddMusic": False,
-                            "isAigc": False,
+                            "privacyLevel": "PUBLIC_TO_EVERYONE",
+                            "aiGenerated": False,
                         }
                     }
                 }
