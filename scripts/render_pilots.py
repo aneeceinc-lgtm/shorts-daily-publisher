@@ -53,27 +53,31 @@ def download_scene(query, target, api_key):
     raise RuntimeError(f"No usable video downloaded for: {query}")
 
 
-def render_music(duration, target):
-    # Original generated ambient bed, not a third-party recording.
+MUSIC_TRACKS = {
+    # Three selected Mixkit tracks, mapped to each pilot's mood.
+    "pilot-nature-01": ROOT / "assets" / "music" / "mixkit-forest-walk-607.mp3",
+    "pilot-travel-01": ROOT / "assets" / "music" / "mixkit-placeit-world-01-724.mp3",
+    "pilot-freedom-01": ROOT / "assets" / "music" / "mixkit-stripped-bare-72.mp3",
+}
+
+
+def render_music(episode_id, duration, target):
+    track = MUSIC_TRACKS.get(episode_id)
+    if not track or not track.is_file():
+        raise FileNotFoundError(
+            f"Missing selected Mixkit soundtrack for {episode_id}: {track}. "
+            "Add the MP3 under assets/music; synthetic audio is disabled."
+        )
+    fade_out_start = max(0, duration - 3)
     run([
-        "ffmpeg", "-y",
-        "-f", "lavfi", "-t", str(duration), "-i",
-        "sine=frequency=110:sample_rate=48000",
-        "-f", "lavfi", "-t", str(duration), "-i",
-        "sine=frequency=164.81:sample_rate=48000",
-        "-f", "lavfi", "-t", str(duration), "-i",
-        "sine=frequency=220:sample_rate=48000",
-        "-f", "lavfi", "-t", str(duration), "-i",
-        "anoisesrc=color=pink:amplitude=0.015:sample_rate=48000",
-        "-filter_complex",
-        "[0:a]volume=0.13,lowpass=f=220, tremolo=f=0.12:d=0.25[a0];"
-        "[1:a]volume=0.08,lowpass=f=330,tremolo=f=0.11:d=0.2[a1];"
-        "[2:a]volume=0.045,lowpass=f=440,tremolo=f=0.10:d=0.15[a2];"
-        "[3:a]volume=0.10,lowpass=f=900[a3];"
-        "[a0][a1][a2][a3]amix=inputs=4:normalize=0,"
-        "aecho=0.8:0.65:700|1100:0.12|0.08,"
-        "afade=t=in:st=0:d=2,afade=t=out:st=" + str(max(1, duration-3)) + ":d=3[a]",
-        "-map", "[a]", "-c:a", "aac", "-b:a", "192k", str(target)
+        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(track),
+        "-t", str(duration), "-vn",
+        "-af",
+        "aresample=48000,"
+        "loudnorm=I=-18:TP=-1.5:LRA=11,"
+        "afade=t=in:st=0:d=1.5,"
+        f"afade=t=out:st={fade_out_start}:d=3",
+        "-c:a", "aac", "-b:a", "192k", str(target)
     ])
 
 
@@ -121,7 +125,7 @@ def render_one(item, api_key):
             last = out
             elapsed += per_scene - TRANSITION
         music = tmp / "music.m4a"
-        render_music(duration, music)
+        render_music(item["id"], duration, music)
         silent = tmp / "picture.mp4"
         run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filters),
              "-map", last, "-t", str(duration), "-an",
