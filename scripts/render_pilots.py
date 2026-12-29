@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -20,7 +21,23 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 
+LOCAL_VIDEO_MATCHES = [
+    (("wave", "ocean", "sea", "coast", "beach", "sunset"), "mixkit-waves-coming-to-the-beach-5016-hd-ready.mp4"),
+    (("sunset", "golden hour", "sea", "ocean"), "mixkit-stunning-sunset-seen-from-the-sea-4119-hd-ready.mp4"),
+    (("tunnel", "traffic", "road", "journey", "moving", "city"), "mixkit-traffic-in-an-underground-tunnel-4067-hd-ready.mp4"),
+    (("sunrise", "orange", "beach", "shore"), "mixkit-bright-orange-sunset-on-beach-2168-hd-ready.mp4"),
+    (("nature", "landscape", "wide", "open"), "101191-video-720.mp4"),
+]
+
+
 def download_scene(query, target, api_key):
+    q = query.lower()
+    for keywords, filename in LOCAL_VIDEO_MATCHES:
+        if any(word in q for word in keywords):
+            local = ROOT / filename
+            if local.is_file():
+                shutil.copyfile(local, target)
+                return {"provider": "User-uploaded footage", "file": filename, "query": query}
     response = requests.get(API, params={
         "key": api_key, "q": query, "per_page": 30,
         "safesearch": "true", "video_type": "film"
