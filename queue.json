@@ -6,6 +6,8 @@
     "footage_query": "older adult using laptop at home",
     "script": "Here is one simple AI trick that can save you time. Instead of asking AI a vague question, give it a clear role and a specific task. Try this prompt: Act as my personal assistant. Take the information I give you, organize it into a simple checklist, and tell me the three most important things to do first. You can use this for planning your day, preparing for a phone call, or organizing a busy week. The secret is simple: give AI a clear job, and tell it exactly what result you want. Save this prompt and try it today.",
     "privacy_status": "private",
-    "posted": false
+    "posted": true,
+    "youtube_id": "XsyzjNEoNdA",
+    "video_file": "generated/ep-01.mp4"
   }
 ]
