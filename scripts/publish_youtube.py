@@ -72,27 +72,19 @@ def download_pixabay_footage(query, destination):
 
 
 def create_ambient_music(duration, output_path):
-    # Original synthesized ambient bed; no third-party or copyrighted recording.
+    # Reuse the same licensed Mixkit music bed on every daily Calm Life Short.
+    track = Path("mixkit-forest-walk-607.mp3")
+    if not track.is_file():
+        raise FileNotFoundError(f"Required music track is missing: {track}")
     subprocess.run([
-        "ffmpeg", "-y",
-        "-f", "lavfi", "-t", str(duration), "-i",
-        "sine=frequency=174.61:sample_rate=44100",
-        "-f", "lavfi", "-t", str(duration), "-i",
-        "sine=frequency=220.00:sample_rate=44100",
-        "-f", "lavfi", "-t", str(duration), "-i",
-        "sine=frequency=261.63:sample_rate=44100",
-        "-filter_complex",
-        "[0:a]volume=0.16,lowpass=f=500[a0];"
-        "[1:a]volume=0.10,lowpass=f=650[a1];"
-        "[2:a]volume=0.07,lowpass=f=800[a2];"
-        "[a0][a1][a2]amix=inputs=3:normalize=0,"
-        "aecho=0.8:0.7:900|1500:0.18|0.10,"
-        "lowpass=f=1200,afade=t=in:st=0:d=2,"
-        "afade=t=out:st=" + str(max(1, duration - 3)) + ":d=3[aout]",
-        "-map", "[aout]", "-c:a", "aac", "-b:a", "160k",
-        str(output_path)
+        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(track),
+        "-t", str(duration),
+        "-af",
+        "loudnorm=I=-18:TP=-1.5:LRA=11,"
+        "afade=t=in:st=0:d=1.5,"
+        "afade=t=out:st=" + str(max(1, duration - 3)) + ":d=3",
+        "-c:a", "aac", "-b:a", "192k", str(output_path)
     ], check=True)
-
 
 def create_cinematic_short(item, output_path):
     duration = max(10, min(int(item.get("duration_seconds", 24)), 55))
