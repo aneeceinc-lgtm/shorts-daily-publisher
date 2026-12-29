@@ -6,7 +6,7 @@ import requests
 
 BASE = "https://api-platform.brightbean.xyz/api/v1"
 KEY_ENV = "BRIGHTBEAN_API_KEY"
-EXPECTED_HANDLE = "@paprikasolutions"
+EXPECTED_HANDLE = "paprika 01"
 QUEUE = Path("queue.json")
 
 
