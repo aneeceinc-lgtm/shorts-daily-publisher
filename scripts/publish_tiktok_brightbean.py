@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -105,7 +106,10 @@ def main():
     caption = (description + "\n\n" + " ".join(hashtags)).strip()
     size = video.stat().st_size
     stable_id = str(item.get("id"))
-    prefix = f"calmlife-tiktok-{stable_id}"
+    # Bind idempotency to the exact media payload. A changed render gets a new
+    # key, while retries of the same file safely reuse the same key.
+    digest = hashlib.sha256(video.read_bytes()).hexdigest()[:16]
+    prefix = f"calmlife-tiktok-{stable_id}-{digest}"
 
     upload = api(
         "POST", "/media/uploads", key,
