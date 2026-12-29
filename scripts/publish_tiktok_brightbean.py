@@ -37,7 +37,7 @@ def api(method, path, key, payload=None, idem=None):
 
 
 def main():
-    key = os.environ.get(KEY_ENV, "").strip()
+    key = "".join(os.environ.get(KEY_ENV, "").split())
     if not key:
         fail(f"Missing GitHub Actions secret {KEY_ENV}.")
 
