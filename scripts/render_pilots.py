@@ -85,7 +85,7 @@ def render_one(item, api_key):
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         clips, manifest = [], []
-        per_scene = duration / len(scenes) + TRANSITION
+        per_scene = (duration - TRANSITION * (len(scenes) - 1)) / len(scenes) + TRANSITION
         for index, scene in enumerate(scenes):
             source = tmp / f"source-{index:02}.mp4"
             clip = tmp / f"clip-{index:02}.mp4"
