@@ -154,6 +154,14 @@ def main():
             "title": item["title"][:100],
             "description": item.get("description", ""),
             "categoryId": "22",
+            "tags": item.get("tags", [
+                "The Calm Life", "relaxing nature", "peaceful moments",
+                "calming videos", "beautiful nature", "cinematic nature",
+                "relaxation", "stress relief", "mindfulness",
+                "slow living", "nature shorts", "relaxing shorts",
+                "peaceful scenery", "calm music", "mental wellness",
+                "sunset scenery", "mountain views", "4K nature"
+            ])[:30],
         },
         "status": {
             "privacyStatus": item.get("privacy_status", "public"),
