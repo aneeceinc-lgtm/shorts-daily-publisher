@@ -24,7 +24,24 @@
       "closing_line": "There is still so much beauty waiting for you.",
       "scene_count": 5,
       "music_led": true,
-      "status": "planned"
+      "status": "planned",
+      "scenes": [
+        {
+          "query": "cinematic sunrise over mountain ridge"
+        },
+        {
+          "query": "mist drifting through green mountain valley"
+        },
+        {
+          "query": "close up flowing clear river over rocks"
+        },
+        {
+          "query": "ocean waves rolling toward dramatic coastline"
+        },
+        {
+          "query": "wide golden sunset over calm sea"
+        }
+      ]
     },
     {
       "id": "pilot-travel-01",
@@ -36,7 +53,27 @@
       "closing_line": "The world is bigger than your everyday routine.",
       "scene_count": 6,
       "music_led": true,
-      "status": "planned"
+      "status": "planned",
+      "scenes": [
+        {
+          "query": "cinematic European city rooftops golden hour aerial"
+        },
+        {
+          "query": "beautiful old European street cafe morning"
+        },
+        {
+          "query": "historic European architecture ornate details"
+        },
+        {
+          "query": "people walking cobblestone city street cinematic"
+        },
+        {
+          "query": "European city square golden hour wide shot"
+        },
+        {
+          "query": "panoramic European city skyline sunset"
+        }
+      ]
     },
     {
       "id": "pilot-freedom-01",
@@ -48,7 +85,24 @@
       "closing_line": "Your next chapter is still yours to write.",
       "scene_count": 5,
       "music_led": true,
-      "status": "planned"
+      "status": "planned",
+      "scenes": [
+        {
+          "query": "horse running across open countryside cinematic"
+        },
+        {
+          "query": "close up horse mane moving in wind"
+        },
+        {
+          "query": "wide horse galloping through meadow"
+        },
+        {
+          "query": "horse silhouette on hill at sunset"
+        },
+        {
+          "query": "open landscape golden dusk cinematic"
+        }
+      ]
     }
   ]
 }
