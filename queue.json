@@ -19,7 +19,7 @@
     "duration_seconds": 28,
     "overlay_text": "You don't have to rush.",
     "privacy_status": "public",
-    "posted": false,
+    "posted": true,
     "tags": [
       "The Calm Life",
       "mountain scenery",
@@ -31,7 +31,9 @@
       "stress relief",
       "nature shorts",
       "calming music"
-    ]
+    ],
+    "youtube_id": "w9Zg-GJT3UQ",
+    "video_file": "generated/calm-02.mp4"
   },
   {
     "id": "calm-03",
