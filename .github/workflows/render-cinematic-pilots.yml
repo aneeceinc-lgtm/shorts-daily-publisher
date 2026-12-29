@@ -1,0 +1,39 @@
+name: The Calm Life — Render Cinematic Pilots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout cinematic rebuild branch
+        uses: actions/checkout@v4
+        with:
+          ref: cinematic-rebuild
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Python dependencies
+        run: pip install requests
+      - name: Render three private-review pilots
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python scripts/render_pilots.py
+      - name: Upload pilot MP4s for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-calm-life-cinematic-pilots
+          path: |
+            pilot-renders/*.mp4
+            pilot-renders/render-manifest.json
+          retention-days: 14
