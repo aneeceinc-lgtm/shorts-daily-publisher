@@ -43,17 +43,16 @@ def main():
 
     queue = json.loads(QUEUE.read_text(encoding="utf-8"))
     item = next(
-        (entry for entry in reversed(queue)
-         if entry.get("posted") and entry.get("youtube_id")
-         and not entry.get("tiktok_post_id")),
+        (entry for entry in queue
+         if entry.get("tiktok_rendered") and not entry.get("tiktok_post_id")),
         None,
     )
     if not item:
-        fail("No newly published Calm Life YouTube video is waiting for TikTok distribution.")
+        fail("No TikTok-rendered Calm Life video is waiting for publication.")
 
     video = Path(item.get("video_file", ""))
     if not video.is_file():
-        fail(f"The exact YouTube source video is unavailable: {video}")
+        fail(f"The rendered TikTok video is unavailable: {video}")
 
     # Resolve and validate the TikTok account before uploading anything.
     identity = api("GET", "/me/", key)
@@ -100,7 +99,7 @@ def main():
     ]
     caption = (description + "\n\n" + " ".join(hashtags)).strip()
     size = video.stat().st_size
-    stable_id = str(item.get("youtube_id"))
+    stable_id = str(item.get("id"))
     prefix = f"calmlife-tiktok-{stable_id}"
 
     upload = api(
@@ -186,7 +185,7 @@ def main():
     item["tiktok_post_id"] = post_id
     item["tiktok_status"] = status
     QUEUE.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
-    print(f"Verified Brightbean TikTok post {post_id}: {status}; source YouTube ID {stable_id}.")
+    print(f"Verified Brightbean TikTok post {post_id}: {status}; Calm Life item {stable_id}.")
 
 
 if __name__ == "__main__":
