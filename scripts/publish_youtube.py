@@ -2,6 +2,7 @@ import json
 import os
 import subprocess
 import tempfile
+from datetime import date
 from pathlib import Path
 
 import requests
@@ -134,8 +135,33 @@ def main():
         queue = json.load(f)
     item = next((entry for entry in queue if not entry.get("posted")), None)
     if not item:
-        print("No unposted items in queue.json.")
-        return
+        # Refill the queue automatically after the prepared episodes are used.
+        evergreen_ideas = [
+            ("A Different Kind of Morning", "cinematic quiet countryside sunrise morning mist dew peaceful", "Start where you are.", ["slow morning", "peaceful countryside", "mindful living"]),
+            ("The World Is Still Beautiful", "cinematic dramatic coastline cliffs ocean waves golden hour", "There is still beauty everywhere.", ["beautiful places", "coastline", "cinematic nature"]),
+            ("Take the Scenic Route", "cinematic winding mountain road scenic valley travel", "You don't have to take the fastest road.", ["scenic route", "mountain road", "travel inspiration"]),
+            ("Room to Breathe", "cinematic forest lake reflections sunlight through trees", "Make a little room to breathe.", ["forest lake", "peaceful nature", "relaxation"]),
+            ("Somewhere Beyond the Noise", "cinematic remote coastal village aerial peaceful travel", "Step away from the noise.", ["peaceful travel", "coastal village", "slow living"]),
+            ("A Moment Worth Keeping", "cinematic golden sunset over calm ocean waves", "Stay for this moment.", ["golden sunset", "ocean waves", "calm moments"]),
+            ("Let Life Unfold", "cinematic alpine mountains clouds moving green valley", "Not everything needs to happen today.", ["alpine scenery", "mountain landscape", "life perspective"]),
+        ]
+        day_number = date.today().toordinal()
+        title, footage_query, overlay, extra_tags = evergreen_ideas[day_number % len(evergreen_ideas)]
+        item = {
+            "id": "calm-auto-" + date.today().isoformat(),
+            "title": title + " | The Calm Life",
+            "description": "Beautiful moments. Powerful thoughts. A different perspective on life. #shorts #TheCalmLife #BeautifulPlaces #MindfulLiving",
+            "footage_query": footage_query,
+            "duration_seconds": 26,
+            "overlay_text": overlay,
+            "privacy_status": "public",
+            "posted": False,
+            "tags": ["The Calm Life", "cinematic scenery", "peaceful moments", "slow living", "mindfulness"] + extra_tags,
+        }
+        queue.append(item)
+        with QUEUE_PATH.open("w", encoding="utf-8") as f:
+            json.dump(queue, f, indent=2)
+            f.write("\\n")
 
     video_path = OUTPUT_DIR / f"{item.get('id', 'next-short')}.mp4"
     create_cinematic_short(item, video_path)
