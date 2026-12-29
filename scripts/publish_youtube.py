@@ -1,15 +1,18 @@
 import json
 import os
+import subprocess
 import tempfile
-import urllib.error
-import urllib.request
+from pathlib import Path
 
+import requests
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-QUEUE_PATH = "queue.json"
+QUEUE_PATH = Path("queue.json")
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+OUTPUT_DIR = Path("generated")
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def load_creds():
@@ -37,88 +40,151 @@ def load_creds():
     )
 
 
-def download_video(item, video_path):
-    video_url = (item.get("video_url") or "").strip()
-    if not video_url or "YOUR_DIRECT_MP4_HOST" in video_url:
+def download_pixabay_footage(query, destination):
+    api_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("Missing PIXABAY_API_KEY GitHub Actions secret.")
+
+    response = requests.get(
+        "https://pixabay.com/api/videos/",
+        params={
+            "key": api_key,
+            "q": query,
+            "per_page": 12,
+            "safesearch": "true",
+            "video_type": "film",
+        },
+        timeout=30,
+    )
+    response.raise_for_status()
+    hits = response.json().get("hits", [])
+    if not hits:
+        raise RuntimeError(f"Pixabay returned no footage for search: {query}")
+
+    # Prefer portrait footage, then choose a good-sized downloadable rendition.
+    hits.sort(
+        key=lambda hit: (
+            0 if hit.get("videos", {}).get("medium", {}).get("height", 0)
+            > hit.get("videos", {}).get("medium", {}).get("width", 0) else 1,
+            -int(hit.get("duration", 0)),
+        )
+    )
+    for hit in hits:
+        variants = hit.get("videos", {})
+        variant = variants.get("large") or variants.get("medium") or variants.get("small")
+        if not variant or not variant.get("url"):
+            continue
+        with requests.get(variant["url"], stream=True, timeout=90) as video_response:
+            video_response.raise_for_status()
+            with open(destination, "wb") as output:
+                for chunk in video_response.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        output.write(chunk)
+        if os.path.getsize(destination) > 100_000:
+            print(f"Downloaded Pixabay footage (asset id {hit.get('id', 'unknown')}).")
+            return
+    raise RuntimeError("Pixabay search results did not contain a usable video file.")
+
+
+def create_narrated_short(item, output_path):
+    narration = (item.get("script") or "").strip()
+    if len(narration.split()) < 25:
         raise RuntimeError(
-            "The queued item has no real video_url. Upload the MP4 to a private "
-            "file host that provides a direct download URL, then update queue.json."
+            f"Queue item {item.get('id')} needs a narration 'script' of at least 25 words."
+        )
+    footage_query = (item.get("footage_query") or item.get("title") or "").strip()
+    if not footage_query:
+        raise RuntimeError("Queue item is missing footage_query.")
+
+    voice = os.environ.get("EDGE_TTS_VOICE", "en-US-JennyNeural")
+    with tempfile.TemporaryDirectory() as work_dir:
+        work = Path(work_dir)
+        footage_path = work / "footage.mp4"
+        audio_path = work / "narration.mp3"
+        subtitles_path = work / "captions.vtt"
+
+        download_pixabay_footage(footage_query, footage_path)
+
+        subprocess.run(
+            [
+                "edge-tts", "--voice", voice, "--text", narration,
+                "--write-media", str(audio_path),
+                "--write-subtitles", str(subtitles_path),
+            ],
+            check=True,
+        )
+        if not audio_path.exists() or audio_path.stat().st_size == 0:
+            raise RuntimeError("Text-to-speech did not produce an audio file.")
+        if not subtitles_path.exists() or subtitles_path.stat().st_size == 0:
+            raise RuntimeError("Text-to-speech did not produce subtitle timings.")
+
+        subtitle_filter = (
+            f"subtitles={subtitles_path}:force_style="
+            "'FontName=Arial,FontSize=18,Bold=1,Outline=2,Shadow=1,"
+            "Alignment=2,MarginV=110'"
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(footage_path),
+                "-i", str(audio_path), "-vf",
+                f"scale=1080:1920:force_original_aspect_ratio=increase,"
+                f"crop=1080:1920,{subtitle_filter}",
+                "-map", "0:v:0", "-map", "1:a:0", "-shortest",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                "-movflags", "+faststart", str(output_path),
+            ],
+            check=True,
         )
 
-    request = urllib.request.Request(
-        video_url,
-        headers={"User-Agent": "Mozilla/5.0"},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=60) as response, open(video_path, "wb") as out:
-            content_type = response.headers.get("Content-Type", "").lower()
-            if "text/html" in content_type:
-                raise RuntimeError(
-                    "video_url returned an HTML page, not the MP4 file. Use a direct MP4 download URL."
-                )
-            while True:
-                chunk = response.read(1024 * 1024)
-                if not chunk:
-                    break
-                out.write(chunk)
-    except (urllib.error.URLError, TimeoutError) as exc:
-        raise RuntimeError(
-            f"Could not download the queued MP4. Check that video_url is a reachable direct-download URL. Details: {exc}"
-        ) from exc
-
-    if os.path.getsize(video_path) == 0:
-        raise RuntimeError("The downloaded video file is empty.")
+    if not output_path.exists() or output_path.stat().st_size < 100_000:
+        raise RuntimeError("FFmpeg did not produce a valid Short.")
+    print(f"Created narrated, captioned 9:16 Short: {output_path}")
 
 
 def main():
-    with open(QUEUE_PATH, "r", encoding="utf-8") as f:
-        queue = json.load(f)
+    with QUEUE_PATH.open("r", encoding="utf-8") as file:
+        queue = json.load(file)
 
     next_item = next((item for item in queue if not item.get("posted")), None)
     if not next_item:
         print("No unposted items in queue.json.")
         return
 
-    # Download and validate the video before contacting YouTube.
-    with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tmp:
-        video_path = tmp.name
+    # Generate a fresh video from the queue item; no placeholder or external MP4 host.
+    video_path = OUTPUT_DIR / f"{next_item.get('id', 'next-short')}.mp4"
+    create_narrated_short(next_item, video_path)
 
-    try:
-        download_video(next_item, video_path)
+    # YouTube credentials are loaded only after video generation succeeds.
+    creds = load_creds()
+    youtube = build("youtube", "v3", credentials=creds)
+    body = {
+        "snippet": {
+            "title": next_item["title"][:100],
+            "description": next_item.get("description", ""),
+            "categoryId": "22",
+        },
+        "status": {
+            "privacyStatus": next_item.get("privacy_status", "private"),
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+    media = MediaFileUpload(str(video_path), mimetype="video/mp4", resumable=True)
+    upload_request = youtube.videos().insert(
+        part="snippet,status", body=body, media_body=media
+    )
+    response = None
+    while response is None:
+        _, response = upload_request.next_chunk()
 
-        creds = load_creds()
-        youtube = build("youtube", "v3", credentials=creds)
+    print("Uploaded YouTube video ID:", response["id"])
+    next_item["posted"] = True
+    next_item["youtube_id"] = response["id"]
+    next_item["video_file"] = str(video_path)
 
-        body = {
-            "snippet": {
-                "title": next_item["title"][:100],
-                "description": next_item.get("description", ""),
-                "categoryId": "22",
-            },
-            "status": {
-                "privacyStatus": next_item.get("privacy_status", "private"),
-                "selfDeclaredMadeForKids": False,
-            },
-        }
-        media = MediaFileUpload(video_path, mimetype="video/mp4", resumable=True)
-        upload_request = youtube.videos().insert(
-            part="snippet,status", body=body, media_body=media
-        )
-
-        response = None
-        while response is None:
-            _, response = upload_request.next_chunk()
-
-        print("Uploaded YouTube video ID:", response["id"])
-        next_item["posted"] = True
-        next_item["youtube_id"] = response["id"]
-    finally:
-        if os.path.exists(video_path):
-            os.remove(video_path)
-
-    with open(QUEUE_PATH, "w", encoding="utf-8") as f:
-        json.dump(queue, f, indent=2)
-        f.write("\n")
+    with QUEUE_PATH.open("w", encoding="utf-8") as file:
+        json.dump(queue, file, indent=2)
+        file.write("\n")
 
 
 if __name__ == "__main__":
