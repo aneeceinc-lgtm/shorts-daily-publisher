@@ -161,7 +161,7 @@ def main():
         queue.append(item)
         with QUEUE_PATH.open("w", encoding="utf-8") as f:
             json.dump(queue, f, indent=2)
-            f.write("\\n")
+            f.write("\n")
 
     video_path = OUTPUT_DIR / f"{item.get('id', 'next-short')}.mp4"
     create_cinematic_short(item, video_path)
