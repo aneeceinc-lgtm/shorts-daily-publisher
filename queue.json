@@ -1,10 +1,11 @@
 [
   {
-    "id": "ep-01",
-    "title": "AI Tip for 50+: One Prompt to Save an Hour",
-    "description": "A simple AI habit that can save you time every day. #shorts #AIforBeginners #AIfor50Plus",
-    "footage_query": "older adult using laptop at home",
-    "script": "Here is one simple AI trick that can save you time. Instead of asking AI a vague question, give it a clear role and a specific task. Try this prompt: Act as my personal assistant. Take the information I give you, organize it into a simple checklist, and tell me the three most important things to do first. You can use this for planning your day, preparing for a phone call, or organizing a busy week. The secret is simple: give AI a clear job, and tell it exactly what result you want. Save this prompt and try it today.",
+    "id": "calm-01",
+    "title": "A Quiet Moment | The Calm Life",
+    "description": "Take a breath. Slow down, look around, and give yourself a moment of peace. #shorts #TheCalmLife #PeacefulMoments #RelaxingNature",
+    "footage_query": "cinematic peaceful nature golden hour mountains lake sunset",
+    "duration_seconds": 24,
+    "overlay_text": "Give yourself a moment of peace.",
     "privacy_status": "public",
     "posted": false
   }
