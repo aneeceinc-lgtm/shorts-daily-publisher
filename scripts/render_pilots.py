@@ -55,9 +55,9 @@ def download_scene(query, target, api_key):
 
 MUSIC_TRACKS = {
     # Three selected Mixkit tracks, mapped to each pilot's mood.
-    "pilot-nature-01": ROOT / "assets" / "music" / "mixkit-forest-walk-607.mp3",
-    "pilot-travel-01": ROOT / "assets" / "music" / "mixkit-placeit-world-01-724.mp3",
-    "pilot-freedom-01": ROOT / "assets" / "music" / "mixkit-stripped-bare-72.mp3",
+    "pilot-nature-01": ROOT / "mixkit-forest-walk-607.mp3",
+    "pilot-travel-01": ROOT / "mixkit-placeit-world-01-724.mp3",
+    "pilot-freedom-01": ROOT / "mixkit-stripped-bare-72.mp3",
 }
 
 
