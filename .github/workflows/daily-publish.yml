@@ -26,12 +26,11 @@ jobs:
           sudo apt-get install -y ffmpeg
 
       - name: Install dependencies
-        run: pip install google-api-python-client google-auth requests edge-tts
+        run: pip install google-api-python-client google-auth requests
 
-      - name: Create narrated Short and publish next queued item
+      - name: Create cinematic music-led Short and publish next queued item
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          EDGE_TTS_VOICE: en-US-JennyNeural
           VISEU_SHORTS: ${{ secrets.VISEU_SHORTS }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -42,4 +41,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add queue.json
-          git diff --staged --quiet || (git commit -m "Publish narrated Short and update queue" && git push)
+          git diff --staged --quiet || (git commit -m "Publish cinematic Short and update queue" && git push)
