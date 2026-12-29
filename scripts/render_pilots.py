@@ -66,9 +66,9 @@ def render_music(duration, target):
         "-f", "lavfi", "-t", str(duration), "-i",
         "anoisesrc=color=pink:amplitude=0.015:sample_rate=48000",
         "-filter_complex",
-        "[0:a]volume=0.13,lowpass=f=220, tremolo=f=0.08:d=0.25[a0];"
-        "[1:a]volume=0.08,lowpass=f=330,tremolo=f=0.06:d=0.2[a1];"
-        "[2:a]volume=0.045,lowpass=f=440,tremolo=f=0.05:d=0.15[a2];"
+        "[0:a]volume=0.13,lowpass=f=220, tremolo=f=0.12:d=0.25[a0];"
+        "[1:a]volume=0.08,lowpass=f=330,tremolo=f=0.11:d=0.2[a1];"
+        "[2:a]volume=0.045,lowpass=f=440,tremolo=f=0.10:d=0.15[a2];"
         "[3:a]volume=0.10,lowpass=f=900[a3];"
         "[a0][a1][a2][a3]amix=inputs=4:normalize=0,"
         "aecho=0.8:0.65:700|1100:0.12|0.08,"
