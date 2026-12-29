@@ -27,7 +27,7 @@ jobs:
         run: pip install requests
       - name: Render three private-review pilots
         env:
-          PIXABAY_API_KEY: \${{ secrets.PIXABAY_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python scripts/render_pilots.py
       - name: Upload pilot MP4s for review
         uses: actions/upload-artifact@v4
