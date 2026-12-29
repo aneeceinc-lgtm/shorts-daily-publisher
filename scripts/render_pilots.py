@@ -166,6 +166,9 @@ def main():
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if not key:
         raise RuntimeError("Set PIXABAY_API_KEY in the GitHub Actions secret.")
+    missing_tracks = [str(track) for track in MUSIC_TRACKS.values() if not track.is_file()]
+    if missing_tracks:
+        raise FileNotFoundError("Missing selected Mixkit soundtrack files: " + ", ".join(missing_tracks))
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     results = [render_one(item, key) for item in plan["pilot_episodes"]]
     manifest = OUT / "render-manifest.json"
