@@ -36,11 +36,6 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
         run: python scripts/publish_youtube.py
 
-      - name: Publish the exact same Calm Life video to TikTok via Brightbean
-        env:
-          BRIGHTBEAN_API_KEY: ${{ secrets.BRIGHTBEAN_API_KEY }}
-        run: python scripts/publish_tiktok_brightbean.py
-
       - name: Save updated queue
         run: |
           git config user.name "github-actions[bot]"
