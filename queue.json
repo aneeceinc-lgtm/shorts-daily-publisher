@@ -49,7 +49,7 @@
     "duration_seconds": 26,
     "overlay_text": "Breathe. The moment is yours.",
     "privacy_status": "public",
-    "posted": false,
+    "posted": true,
     "tags": [
       "The Calm Life",
       "ocean waves",
@@ -65,7 +65,8 @@
     "video_file": "generated/calm-03.mp4",
     "tiktok_rendered": true,
     "tiktok_post_id": "ae26e5cd-ec1b-4b54-b1cd-ac6c518f2b44",
-    "tiktok_status": "publishing"
+    "tiktok_status": "publishing",
+    "youtube_id": "lUFAh4LcsKY"
   },
   {
     "id": "calm-04",
