@@ -1,0 +1,33 @@
+name: Render DGLB Episode 001 Draft
+
+on:
+  push:
+    paths:
+      - "render/**"
+      - ".github/workflows/render-video.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install FFmpeg and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install pillow edge-tts
+      - name: Render narrated draft
+        run: python render/render_episode_001.py
+      - name: Upload MP4 draft
+        uses: actions/upload-artifact@v4
+        with:
+          name: dglb-episode-001-video-draft
+          path: dist/dglb-episode-001-draft.mp4
+          retention-days: 14
