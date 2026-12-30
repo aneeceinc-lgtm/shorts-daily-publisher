@@ -1,0 +1,39 @@
+name: DGLB Content Pack
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate episode assets
+        run: |
+          test -s README.md
+          test -s content/episode-001.md
+          test -s content/shorts-001.md
+          test -s docs/30-day-growth-plan.md
+          echo "DGLB content assets are present."
+
+      - name: Package review-ready content
+        run: |
+          mkdir -p dist
+          cp README.md dist/
+          cp content/episode-001.md dist/
+          cp content/shorts-001.md dist/
+          cp docs/30-day-growth-plan.md dist/
+          cd dist
+          zip -r ../dglb-episode-001-content-pack.zip .
+
+      - name: Upload content pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: dglb-episode-001-content-pack
+          path: dglb-episode-001-content-pack.zip
+          retention-days: 14
