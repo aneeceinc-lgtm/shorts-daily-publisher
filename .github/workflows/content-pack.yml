@@ -13,27 +13,28 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate episode assets
+      - name: Validate review-ready assets
         run: |
           test -s README.md
           test -s content/episode-001.md
+          test -s content/episode-001-metadata.md
           test -s content/shorts-001.md
+          test -s content/episodes-002-004-briefs.md
+          test -s content/shorts-004-012.md
           test -s docs/30-day-growth-plan.md
-          echo "DGLB content assets are present."
+          echo "All DGLB content assets are present."
 
-      - name: Package review-ready content
+      - name: Package complete content library
         run: |
           mkdir -p dist
           cp README.md dist/
-          cp content/episode-001.md dist/
-          cp content/shorts-001.md dist/
-          cp docs/30-day-growth-plan.md dist/
+          cp -R content docs dist/
           cd dist
-          zip -r ../dglb-episode-001-content-pack.zip .
+          zip -r ../dglb-content-library.zip .
 
       - name: Upload content pack
         uses: actions/upload-artifact@v4
         with:
-          name: dglb-episode-001-content-pack
-          path: dglb-episode-001-content-pack.zip
+          name: dglb-content-library
+          path: dglb-content-library.zip
           retention-days: 14
