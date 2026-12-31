@@ -1,6 +1,11 @@
 name: Daily Shorts Publisher
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/daily-publish.yml"
   schedule:
     - cron: "0 14 * * *" # Runs once a day at 14:00 UTC
   workflow_dispatch: {}
