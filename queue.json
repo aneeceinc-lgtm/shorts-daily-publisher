@@ -108,7 +108,7 @@
     "duration_seconds": 25,
     "overlay_text": "It's okay to do nothing for a while.",
     "privacy_status": "public",
-    "posted": false,
+    "posted": true,
     "tags": [
       "The Calm Life",
       "golden hour",
@@ -125,7 +125,8 @@
     "tiktok_rendered": true,
     "tiktok_post_id": "81001c6a-a89e-4d7a-ab3f-e317ae5e0255",
     "tiktok_status": "publishing",
-    "music_profile": "soft_morning"
+    "music_profile": "soft_morning",
+    "youtube_id": "2ErUY4wB1Xc"
   },
   {
     "id": "calm-06",
