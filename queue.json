@@ -76,7 +76,7 @@
     "duration_seconds": 30,
     "overlay_text": "Leave the noise behind.",
     "privacy_status": "public",
-    "posted": false,
+    "posted": true,
     "tags": [
       "The Calm Life",
       "peaceful forest",
@@ -92,7 +92,9 @@
     "video_file": "generated/calm-04.mp4",
     "tiktok_rendered": true,
     "tiktok_post_id": "9d8ad9ea-58c4-498e-83b9-00c59553857d",
-    "tiktok_status": "publishing"
+    "tiktok_status": "publishing",
+    "youtube_id": "IouDUxjgEGY",
+    "youtube_published_at_utc": "2026-12-31T09:54:06Z"
   },
   {
     "id": "calm-05",
