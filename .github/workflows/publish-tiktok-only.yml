@@ -1,6 +1,11 @@
 name: The Calm Life — Publish TikTok Only
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/publish-tiktok-only.yml"
   workflow_dispatch:
   schedule:
     - cron: "0 10 * * *"
