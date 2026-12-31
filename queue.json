@@ -12,7 +12,8 @@
     "video_file": "generated/calm-01.mp4",
     "tiktok_rendered": true,
     "tiktok_post_id": "0069f963-2a68-49bb-a623-07cc243cbd40",
-    "tiktok_status": "publishing"
+    "tiktok_status": "publishing",
+    "music_profile": "calm_piano_pad"
   },
   {
     "id": "calm-02",
@@ -39,7 +40,8 @@
     "video_file": "generated/calm-02.mp4",
     "tiktok_rendered": true,
     "tiktok_post_id": "493660ec-29eb-41cb-8bfb-cfad0304c6c1",
-    "tiktok_status": "publishing"
+    "tiktok_status": "publishing",
+    "music_profile": "ocean_drift"
   },
   {
     "id": "calm-03",
@@ -66,7 +68,8 @@
     "tiktok_rendered": true,
     "tiktok_post_id": "ae26e5cd-ec1b-4b54-b1cd-ac6c518f2b44",
     "tiktok_status": "publishing",
-    "youtube_id": "lUFAh4LcsKY"
+    "youtube_id": "lUFAh4LcsKY",
+    "music_profile": "golden_hour"
   },
   {
     "id": "calm-04",
@@ -94,7 +97,8 @@
     "tiktok_post_id": "9d8ad9ea-58c4-498e-83b9-00c59553857d",
     "tiktok_status": "publishing",
     "youtube_id": "IouDUxjgEGY",
-    "youtube_published_at_utc": "2026-12-31T09:54:06Z"
+    "youtube_published_at_utc": "2026-12-31T09:54:06Z",
+    "music_profile": "forest_mist"
   },
   {
     "id": "calm-05",
@@ -120,7 +124,8 @@
     "video_file": "generated/calm-05.mp4",
     "tiktok_rendered": true,
     "tiktok_post_id": "81001c6a-a89e-4d7a-ab3f-e317ae5e0255",
-    "tiktok_status": "publishing"
+    "tiktok_status": "publishing",
+    "music_profile": "soft_morning"
   },
   {
     "id": "calm-06",
@@ -146,7 +151,8 @@
     "video_file": "generated/calm-06.mp4",
     "tiktok_rendered": true,
     "tiktok_post_id": "7ba242f4-bc0b-4ab1-917f-4d6dabe85348",
-    "tiktok_status": "publishing"
+    "tiktok_status": "publishing",
+    "music_profile": "rainy_reset"
   },
   {
     "id": "calm-07",
@@ -168,7 +174,8 @@
       "slow living",
       "nature shorts",
       "peaceful moments"
-    ]
+    ],
+    "music_profile": "calm_piano_pad"
   },
   {
     "id": "calm-08",
@@ -190,6 +197,7 @@
       "stress relief",
       "nature shorts",
       "cinematic nature"
-    ]
+    ],
+    "music_profile": "ocean_drift"
   }
 ]
