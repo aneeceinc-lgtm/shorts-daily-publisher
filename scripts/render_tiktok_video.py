@@ -52,16 +52,42 @@ def render(item):
                 break
         if not downloaded:
             raise RuntimeError("Pixabay returned no usable footage.")
-        track = Path("mixkit-forest-walk-607.mp3")
-        if not track.is_file():
-            raise FileNotFoundError("Required Mixkit music track is missing.")
+        # Create a distinct original ambient instrumental for each queued video.
+        # These are generated locally with FFmpeg, so no track is reused between posts.
+        music_profiles = {
+            "calm_piano_pad": (174.61, 220.00, 261.63, 329.63, 0.055),
+            "ocean_drift": (196.00, 246.94, 293.66, 369.99, 0.045),
+            "golden_hour": (164.81, 207.65, 246.94, 311.13, 0.050),
+            "forest_mist": (185.00, 233.08, 277.18, 349.23, 0.048),
+            "soft_morning": (220.00, 261.63, 329.63, 392.00, 0.042),
+            "rainy_reset": (146.83, 196.00, 220.00, 293.66, 0.052),
+        }
+        profile_name = str(item.get("music_profile") or "calm_piano_pad")
+        if profile_name not in music_profiles:
+            raise RuntimeError("Unknown music_profile: " + profile_name)
+        f1, f2, f3, f4, gain = music_profiles[profile_name]
+        left = (
+            f"{gain}*sin(2*PI*{f1}*t)*(0.78+0.22*sin(2*PI*0.071*t))"
+            f"+{gain*0.72}*sin(2*PI*{f2}*t)"
+            f"+{gain*0.48}*sin(2*PI*{f3}*t)"
+            f"+{gain*0.24}*sin(2*PI*{f4}*t)"
+        )
+        right = (
+            f"{gain}*sin(2*PI*{f1*1.003:.5f}*t)*(0.78+0.22*sin(2*PI*0.063*t))"
+            f"+{gain*0.72}*sin(2*PI*{f2*0.997:.5f}*t)"
+            f"+{gain*0.48}*sin(2*PI*{f3*1.002:.5f}*t)"
+            f"+{gain*0.24}*sin(2*PI*{f4*0.998:.5f}*t)"
+        )
+        source = f"aevalsrc={left}|{right}:s=44100:d={duration}"
         subprocess.run([
-            "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(track),
-            "-t", str(duration), "-af",
-            "loudnorm=I=-18:TP=-1.5:LRA=11,afade=t=in:st=0:d=1.5,afade=t=out:st="
-            + str(max(1, duration - 3)) + ":d=3",
+            "ffmpeg", "-y", "-f", "lavfi", "-i", source,
+            "-af",
+            "lowpass=f=1800,loudnorm=I=-22:TP=-2:LRA=10,"
+            "afade=t=in:st=0:d=2,afade=t=out:st="
+            + str(max(1, duration - 4)) + ":d=4",
             "-c:a", "aac", "-b:a", "192k", str(music)
         ], check=True)
+        print(f"Generated unique ambient soundtrack profile: {profile_name}")
         vf = (
             "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
             "eq=saturation=0.92:contrast=1.04:brightness=-0.02,"
