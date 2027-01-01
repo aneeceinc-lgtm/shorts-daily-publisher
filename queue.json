@@ -136,7 +136,7 @@
     "duration_seconds": 27,
     "overlay_text": "Begin gently. That's enough.",
     "privacy_status": "public",
-    "posted": false,
+    "posted": true,
     "tags": [
       "The Calm Life",
       "slow morning",
@@ -153,7 +153,8 @@
     "tiktok_rendered": true,
     "tiktok_post_id": "7ba242f4-bc0b-4ab1-917f-4d6dabe85348",
     "tiktok_status": "publishing",
-    "music_profile": "rainy_reset"
+    "music_profile": "rainy_reset",
+    "youtube_id": "IASV2kVF9k0"
   },
   {
     "id": "calm-07",
