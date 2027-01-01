@@ -223,7 +223,14 @@ def main():
     if missing_tracks:
         raise FileNotFoundError("Missing selected Mixkit soundtrack files: " + ", ".join(missing_tracks))
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    results = [render_one(item, key) for item in plan["pilot_episodes"]]
+    requested = [x.strip() for x in os.environ.get("PILOT_IDS", "").split(",") if x.strip()]
+    episodes = plan["pilot_episodes"]
+    if requested:
+        episodes = [item for item in episodes if item["id"] in requested]
+        missing = sorted(set(requested) - {item["id"] for item in episodes})
+        if missing:
+            raise ValueError("Unknown pilot IDs: " + ", ".join(missing))
+    results = [render_one(item, key) for item in episodes]
     manifest = OUT / "render-manifest.json"
     manifest.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps(results, indent=2))
