@@ -17,29 +17,45 @@
     {
       "id": "pilot-nature-01",
       "pillar": "nature_peace",
-      "working_title": "The World Is Still Beautiful",
-      "duration_seconds": 28,
-      "story": "Move from first light over a mountain ridge to mist, water, and a wide ocean horizon. The feeling is calm, but the visuals keep evolving.",
-      "opening_hook": "Take a moment. Look at this.",
-      "closing_line": "There is still so much beauty waiting for you.",
-      "scene_count": 5,
+      "working_title": "You Don't Have to Carry It All",
+      "duration_seconds": 15,
+      "story": "A quiet emotional reset: misty sunrise, waves washing over the shore, a solitary walk through a sunlit meadow, then a wide golden lake reveal.",
+      "opening_hook": "YOU DON'T HAVE TO CARRY IT ALL",
+      "closing_line": "YOU'RE ALLOWED TO BEGIN AGAIN",
+      "scene_count": 4,
       "music_led": true,
       "status": "planned",
       "scenes": [
         {
-          "query": "cinematic sunrise over mountain ridge"
+          "query": "cinematic sunrise over misty mountain valley"
         },
         {
-          "query": "mist drifting through green mountain valley"
+          "query": "close ocean waves washing onto peaceful shore golden light"
         },
         {
-          "query": "close up flowing clear river over rocks"
+          "query": "solitary person walking through sunlit meadow filmed from behind"
         },
         {
-          "query": "ocean waves rolling toward dramatic coastline"
+          "query": "wide golden sunrise over still peaceful lake cinematic"
+        }
+      ],
+      "narration_text": "You don't have to carry everything into tomorrow. Let yesterday go. Take a breath. You're allowed to begin again.",
+      "voiceover_file": "assets/voiceovers/pilot-nature-01.wav",
+      "captions": [
+        {
+          "text": "LET YESTERDAY GO.",
+          "start": 3,
+          "end": 6
         },
         {
-          "query": "wide golden sunset over calm sea"
+          "text": "TAKE A BREATH.",
+          "start": 6,
+          "end": 9
+        },
+        {
+          "text": "YOU'RE ALLOWED TO BEGIN AGAIN.",
+          "start": 10,
+          "end": 14.2
         }
       ]
     },
