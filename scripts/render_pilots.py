@@ -38,6 +38,8 @@ def download_scene(query, target, api_key):
             if local.is_file():
                 shutil.copyfile(local, target)
                 return {"provider": "User-uploaded footage", "file": filename, "query": query}
+    if not api_key:
+        raise RuntimeError(f"No bundled clip matched '{query}'. Add a free Pixabay API key or provide local footage.")
     response = requests.get(API, params={
         "key": api_key, "q": query, "per_page": 30,
         "safesearch": "true", "video_type": "film"
@@ -155,6 +157,17 @@ def render_one(item, api_key):
         hook.write_text(item["opening_hook"], encoding="utf-8")
         close.write_text(item["closing_line"], encoding="utf-8")
         final = OUT / f"{item['id']}.mp4"
+        caption_filters = []
+        for index, caption in enumerate(item.get("captions", [])):
+            caption_file = tmp / f"caption-{index:02}.txt"
+            caption_file.write_text(caption["text"], encoding="utf-8")
+            caption_filters.append(
+                "drawtext=textfile=" + str(caption_file) +
+                ":fontcolor=white:fontsize=48:line_spacing=8:"
+                "borderw=2:bordercolor=black@0.35:shadowcolor=black@0.35:"
+                "shadowx=1:shadowy=2:x=(w-text_w)/2:y=h*0.79:"
+                ":enable='between(t," + str(caption["start"]) + "," + str(caption["end"]) + ")'"
+            )
         vf = (
             "drawtext=textfile=" + str(hook) +
             ":fontcolor=white:fontsize=58:line_spacing=12:"
@@ -167,8 +180,24 @@ def render_one(item, api_key):
             "shadowx=1:shadowy=2:x=(w-text_w)/2:y=h*0.70:"
             "enable='between(t," + str(max(0, duration-5)) + "," + str(duration-0.8) + ")'"
         )
-        run(["ffmpeg", "-y", "-i", str(silent), "-i", str(music),
-             "-t", str(duration), "-vf", vf, "-map", "0:v:0", "-map", "1:a:0",
+        if caption_filters:
+            vf += "," + ",".join(caption_filters)
+
+        voiceover = ROOT / item.get("voiceover_file", "assets/voiceovers/none.wav")
+        audio_inputs = []
+        if voiceover.is_file():
+            audio_inputs = ["-i", str(voiceover)]
+            audio_map = [
+                "-filter_complex",
+                "[1:a]volume=0.28[music];"
+                "[2:a]highpass=f=80,acompressor=threshold=0.08:ratio=3:attack=10:release=120[voice];"
+                "[music][voice]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+                "-map", "[aout]"
+            ]
+        else:
+            audio_map = ["-map", "1:a:0"]
+        run(["ffmpeg", "-y", "-i", str(silent), "-i", str(music), *audio_inputs,
+             "-t", str(duration), "-vf", vf, "-map", "0:v:0", *audio_map,
              "-c:v", "libx264", "-preset", "medium", "-crf", "19",
              "-c:a", "aac", "-b:a", "192k", "-shortest",
              "-movflags", "+faststart", str(final)])
@@ -180,9 +209,9 @@ def render_one(item, api_key):
 
 
 def main():
+    # Bundled footage can render without an API key. Pixabay is only a free
+    # fallback for scenes without a matching local clip.
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("Set PIXABAY_API_KEY in the GitHub Actions secret.")
     missing_tracks = [str(track) for track in MUSIC_TRACKS.values() if not track.is_file()]
     if missing_tracks:
         raise FileNotFoundError("Missing selected Mixkit soundtrack files: " + ", ".join(missing_tracks))
