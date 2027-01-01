@@ -25,9 +25,10 @@ jobs:
           sudo apt-get install -y ffmpeg
       - name: Install Python dependencies
         run: pip install requests edge-tts
-      - name: Render three private-review pilots
+      - name: Render The Calm Life private-review pilot
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PILOT_IDS: pilot-nature-01
         run: python scripts/render_pilots.py
       - name: Upload pilot MP4s for review
         uses: actions/upload-artifact@v4
