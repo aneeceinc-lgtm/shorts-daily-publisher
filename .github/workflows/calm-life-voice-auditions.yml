@@ -1,0 +1,37 @@
+name: The Calm Life — Voice Auditions
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout cinematic rebuild branch
+        uses: actions/checkout@v4
+        with:
+          ref: cinematic-rebuild
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system voice dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+      - name: Install free Kokoro voice engine
+        run: |
+          python -m pip install --upgrade pip
+          pip install "kokoro>=0.9.4" soundfile
+      - name: Generate British female voice auditions
+        run: python scripts/generate_voice_auditions.py
+      - name: Upload private voice samples
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-calm-life-voice-auditions
+          path: voice-auditions/*.wav
+          retention-days: 14
