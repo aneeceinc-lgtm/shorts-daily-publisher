@@ -2,6 +2,10 @@ name: The Calm Life — Voice Auditions
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/calm-life-voice-auditions.yml
 
 permissions:
   contents: read
@@ -27,6 +31,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install "kokoro>=0.9.4" soundfile
+          # Kokoro only needs spaCy G2P; this optional transformer plugin
+          # currently crashes spaCy entry-point discovery with newer torch.
+          pip uninstall -y spacy-curated-transformers curated-transformers || true
+          python -c "from kokoro import KPipeline; print('Kokoro pipeline import OK')"
       - name: Generate voice auditions
         run: python scripts/generate_voice_auditions.py
       - name: Upload private voice samples
