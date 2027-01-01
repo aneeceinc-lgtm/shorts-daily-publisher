@@ -184,18 +184,25 @@ def render_one(item, api_key):
             vf += "," + ",".join(caption_filters)
 
         voiceover = ROOT / item.get("voiceover_file", "assets/voiceovers/none.wav")
+        if not voiceover.is_file() and item.get("narration_text"):
+            voiceover = tmp / "generated-voiceover.mp3"
+            run([
+                "edge-tts", "--voice", item.get("voice", "en-GB-SoniaNeural"),
+                "--rate", "-3%", "--text", item["narration_text"],
+                "--write-media", str(voiceover)
+            ])
         audio_inputs = []
         if voiceover.is_file():
             audio_inputs = ["-i", str(voiceover)]
             audio_map = [
                 "-filter_complex",
-                "[1:a]volume=0.28[music];"
+                "[1:a]volume=0.24[music];"
                 "[2:a]highpass=f=80,acompressor=threshold=0.08:ratio=3:attack=10:release=120[voice];"
                 "[music][voice]amix=inputs=2:duration=first:dropout_transition=2[aout]",
                 "-map", "[aout]"
             ]
         else:
-            audio_map = ["-map", "1:a:0"]
+            raise RuntimeError(f"No narration audio available for {item['id']}")
         run(["ffmpeg", "-y", "-i", str(silent), "-i", str(music), *audio_inputs,
              "-t", str(duration), "-vf", vf, "-map", "0:v:0", *audio_map,
              "-c:v", "libx264", "-preset", "medium", "-crf", "19",
