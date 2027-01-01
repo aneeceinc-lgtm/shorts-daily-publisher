@@ -188,7 +188,7 @@ def render_one(item, api_key):
             voiceover = tmp / "generated-voiceover.mp3"
             run([
                 "edge-tts", "--voice", item.get("voice", "en-GB-SoniaNeural"),
-                "--rate", "-3%", "--text", item["narration_text"],
+                "--rate=-3%", "--text", item["narration_text"],
                 "--write-media", str(voiceover)
             ])
         audio_inputs = []
