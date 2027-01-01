@@ -165,7 +165,7 @@ def render_one(item, api_key):
                 "drawtext=textfile=" + str(caption_file) +
                 ":fontcolor=white:fontsize=48:line_spacing=8:"
                 "borderw=2:bordercolor=black@0.35:shadowcolor=black@0.35:"
-                "shadowx=1:shadowy=2:x=(w-text_w)/2:y=h*0.79:"
+                "shadowx=1:shadowy=2:x=(w-text_w)/2:y=h*0.79"
                 ":enable='between(t," + str(caption["start"]) + "," + str(caption["end"]) + ")'"
             )
         vf = (
