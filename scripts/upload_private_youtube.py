@@ -4,7 +4,6 @@ This script intentionally has no public/scheduled visibility option.
 It never changes an uploaded video's visibility after upload.
 """
 import argparse
-import json
 import os
 import sys
 from pathlib import Path
@@ -20,21 +19,28 @@ MAX_VIDEO_BYTES = 2 * 1024 * 1024 * 1024
 
 
 def credentials_from_secret():
-    raw = os.environ.get("YOUTUBE_OAUTH_TOKEN_JSON")
-    if not raw:
-        raise RuntimeError("Missing GitHub secret YOUTUBE_OAUTH_TOKEN_JSON.")
-    try:
-        info = json.loads(raw)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError("YOUTUBE_OAUTH_TOKEN_JSON is not valid JSON.") from exc
+    client_id = os.environ.get("YT_CLIENT_ID")
+    client_secret = os.environ.get("YT_CLIENT_SECRET")
+    refresh_token = os.environ.get("YT_REFRESH_TOKEN")
+    if not all([client_id, client_secret, refresh_token]):
+        raise RuntimeError(
+            "Missing one or more GitHub Actions secrets: YT_CLIENT_ID, "
+            "YT_CLIENT_SECRET, YT_REFRESH_TOKEN."
+        )
 
-    creds = Credentials.from_authorized_user_info(info, SCOPES)
-    if creds.expired and creds.refresh_token:
-        creds.refresh(Request())
+    creds = Credentials(
+        token=None,
+        refresh_token=refresh_token,
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=client_id,
+        client_secret=client_secret,
+        scopes=SCOPES,
+    )
+    creds.refresh(Request())
     if not creds.valid:
         raise RuntimeError(
-            "YouTube credentials are not valid. Re-authorise the channel and "
-            "update YOUTUBE_OAUTH_TOKEN_JSON in GitHub Actions secrets."
+            "YouTube OAuth refresh failed. Check that the refresh token belongs "
+            "to the DGLB channel and matches the configured OAuth client."
         )
     return creds
 
