@@ -57,3 +57,23 @@ Evaluate the first 30 days against channel baseline and traffic source:
 - Comments that reveal unanswered beginner questions
 
 Do not promise a subscriber count or treat one video as statistically conclusive.
+
+## Publishing safety status (2027-01-02)
+
+YouTube uploads are currently **disabled** in this repository. The former
+`scripts/publish_youtube.py` implementation was misrouted: it generated The
+Calm Life nature content, read a queue containing Calm Life items, and allowed
+public uploads (including automatic evergreen queue refill). It has been
+replaced with a fail-closed safety shim that exits before making any network
+request or upload.
+
+The former queue has been preserved at
+`archive/legacy-calm-life-queue-2027-01-02.json`; the active `queue.json` is
+empty. Do not restore or execute the archived queue.
+
+The only enabled workflow documented here is the manually triggered
+`DGLB Content Pack` workflow. It validates and packages DGLB scripts; it does
+not connect to YouTube, upload, schedule, or publish. Any future YouTube
+publisher must be rebuilt specifically for DGLB and must upload as **private
+only**, with no public default, no automatic queue refill, and an explicit
+owner-controlled approval step before any public release.
