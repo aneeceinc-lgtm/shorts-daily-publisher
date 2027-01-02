@@ -164,7 +164,7 @@
     "duration_seconds": 29,
     "overlay_text": "There is beauty in the little things.",
     "privacy_status": "public",
-    "posted": false,
+    "posted": true,
     "tags": [
       "The Calm Life",
       "beautiful places",
@@ -181,7 +181,8 @@
     "video_file": "generated/calm-07.mp4",
     "tiktok_rendered": true,
     "tiktok_post_id": "a1e67abc-a6b7-418b-8832-68c045091b08",
-    "tiktok_status": "publishing"
+    "tiktok_status": "publishing",
+    "youtube_id": "9DUS2ek3K-c"
   },
   {
     "id": "calm-08",
